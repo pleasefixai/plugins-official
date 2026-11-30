@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "microsoft-365",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Mail in Outlook, calendar, files in OneDrive and SharePoint, and Teams meetings through your firm's Microsoft 365 account.",
   "extensions": {
     "ai.pleasefix.client": {

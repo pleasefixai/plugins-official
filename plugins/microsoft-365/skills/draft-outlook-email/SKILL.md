@@ -7,6 +7,14 @@ description: Draft an Outlook email, new or reply, and leave it in Drafts for th
 
 Leave a finished email in Drafts and hand back one link that opens it with a Send button. The user reviews it and sends it. Create every email with `create-draft-email`, `create-reply-draft` or `create-reply-all-draft`.
 
+## 0. Use the firm's email skill first
+
+The firm's own skills win over this one. Before you write, look at the skills named in your context for one about email, an Outlook draft or a signature, for example `write-outlook-draft` or `email-signature`. When none is named, call `find_skills` with `email` and with `signature`.
+
+When the firm has such a skill, load it and follow it. Its rules on font, signature, tone and format replace the rules of this skill. Use this skill only for the steps that it does not cover, such as the tool calls and the compose link.
+
+Done when you know which skills you follow.
+
 ## 1. Find the recipient
 
 Look up every address in the directory. Call `list-users` with `search: "\"displayName:<full name>\""` and the header `ConsistencyLevel: eventual`. The inner quotes are KQL syntax, and Graph refuses the search without that header. A request takes `$search` or `$filter`, not both.
@@ -19,15 +27,15 @@ Done when each recipient has one address from the directory, or an address the u
 
 Write in the user's register, and name the real thing the email is about. When the user refers to something by description ("the report he sent"), find it and read it first. When two things could be meant, write for the likelier one and say which you picked.
 
-Sign with the user's first name. Graph cannot add the user's Outlook signature: only the Outlook client adds it.
+Sign the way the firm's skill says. When no firm skill covers the signature, sign with the user's first name. Graph cannot add the user's Outlook signature: only the Outlook client adds it.
 
 ## 3. Create the draft
 
 **A new email:** call `create-draft-email` with `body.contentType: "html"` and one `<p>` per paragraph. Plain text loses its line breaks.
 
-**A reply:** call `create-reply-all-draft` or `create-reply-draft` on the message being answered, with no `Comment`, because `Comment` flattens line breaks. Then call `update-mail-message` with your text placed right after `<body dir="ltr">`, followed by the quoted history that Graph returned.
+**A reply:** call `create-reply-all-draft` or `create-reply-draft` on the message being answered, with no `Comment`, because `Comment` flattens line breaks. Then call `update-mail-message` with your text placed right after `<body dir="ltr">`, followed by the quoted history that Graph returned. The server takes a request of up to 1 MB. If it answers that the request is too large, keep less of the quoted history and call `update-mail-message` again.
 
-**Font:** wrap the whole message in `<div style="font-family:Aptos, Calibri, sans-serif; font-size:12pt; color:#000000">…</div>`. Graph does not apply the user's Outlook default font, so without the wrapper the client picks one.
+**Font:** when the firm's skill says nothing about the font, wrap the whole message in `<div style="font-family:Aptos, Calibri, sans-serif; font-size:12pt; color:#000000">…</div>`. Graph does not apply the user's Outlook default font, so without the wrapper the client picks one. When the firm's skill says to add no font styling, add no wrapper.
 
 **Accents and dashes:** pass them as `\uXXXX` escapes. A raw `é` in the tool input has failed to parse. If it fails, create the draft in ASCII, then call `update-mail-message` with the escaped body.
 

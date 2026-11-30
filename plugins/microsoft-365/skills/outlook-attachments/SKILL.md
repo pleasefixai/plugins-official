@@ -15,6 +15,6 @@ Attach every file through an upload session, whatever its size.
 
 The tool's description says that the upload session refuses files under 3 MB. It does not: it takes a file of any size.
 
-`add-mail-attachment` carries the file as base64 inside the tool call. The server refuses a request above about 100 KB, so that tool fails for any file above about 75 KB. The upload session sends only a few hundred bytes through the server.
+`add-mail-attachment` carries the file as base64 inside the tool call. The server refuses a request above 1 MB, so that tool fails for any file above about 750 KB. The upload session sends only a few hundred bytes through the server.
 
 When Outlook answers `ErrorMessageSizeExceeded`, the draft has reached the mailbox's message size limit, which counts every attachment on the draft. Tell the user, with the size of the files you tried to attach, and leave the draft as it is.
