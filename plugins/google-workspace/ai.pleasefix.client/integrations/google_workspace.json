@@ -3,6 +3,7 @@
   "name": "Google Workspace",
   "description": "Mail, files and events in your Google Workspace account. Reads Gmail, Drive and Calendar, and writes, sends and labels Gmail mail.",
   "group": "communication",
+  "precondition": "Google has not finished checking Pleasefix yet, so it shows a warning when you connect. Choose Advanced, then Go to Pleasefix, to continue.",
   "command": "uvx",
   "args": [
     "workspace-mcp==2.3.0",
