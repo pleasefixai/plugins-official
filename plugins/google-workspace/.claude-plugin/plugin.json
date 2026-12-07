@@ -1,5 +1,5 @@
 {
   "name": "google-workspace",
-  "version": "1.2.1",
-  "description": "Gmail, Drive and Calendar from your Google Workspace account. It reads mail, files and events, and writes, sends and labels Gmail mail."
+  "version": "1.3.0",
+  "description": "Gmail, Drive and Calendar from your Google Workspace account. It reads mail, files and events. It writes, sends and labels Gmail mail, creates Drive files and edits the files it created, and creates, moves and deletes Calendar events."
 }

@@ -1,7 +1,7 @@
 {
   "id": "google_workspace",
   "name": "Google Workspace",
-  "description": "Mail, files and events in your Google Workspace account. Reads Gmail, Drive and Calendar, and writes, sends and labels Gmail mail.",
+  "description": "Mail, files and events in your Google Workspace account. Reads Gmail, Drive and Calendar. Writes, sends and labels Gmail mail, creates Drive files and edits the files it created, and creates, moves and deletes Calendar events.",
   "group": "communication",
   "precondition": "Google has not finished checking Pleasefix yet, so it shows a warning when you connect. Choose Advanced, then Go to Pleasefix, to continue.",
   "command": "uvx",
@@ -11,13 +11,14 @@
     "streamable-http",
     "--permissions",
     "gmail:send",
-    "drive:readonly",
-    "calendar:readonly"
+    "drive:full",
+    "calendar:full"
   ],
   "environment": {
     "MCP_ENABLE_OAUTH21": "true",
     "EXTERNAL_OAUTH21_PROVIDER": "true",
-    "GOOGLE_OAUTH_CLIENT_ID": "720995605719-pv93l1d46l0jm9dragvcb8krggvi53is.apps.googleusercontent.com"
+    "GOOGLE_OAUTH_CLIENT_ID": "720995605719-pv93l1d46l0jm9dragvcb8krggvi53is.apps.googleusercontent.com",
+    "WORKSPACE_MCP_DISABLED_TOOLS": "create_calendar"
   },
   "listen": {
     "port_variable": "WORKSPACE_MCP_PORT",
@@ -36,7 +37,9 @@
       "https://www.googleapis.com/auth/gmail.compose",
       "https://www.googleapis.com/auth/gmail.send",
       "https://www.googleapis.com/auth/drive.readonly",
-      "https://www.googleapis.com/auth/calendar.readonly"
+      "https://www.googleapis.com/auth/drive.file",
+      "https://www.googleapis.com/auth/calendar.readonly",
+      "https://www.googleapis.com/auth/calendar.events"
     ],
     "discovery": {
       "mode": "static",
