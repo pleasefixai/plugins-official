@@ -1,0 +1,19 @@
+{
+  "id": "mimikflow",
+  "name": "MimikFlow",
+  "description": "Hot leads, buying signals, multichannel follow-ups, replies to approve and booked meetings in your MimikFlow account.",
+  "group": "crm",
+  "url": "https://mimikflow.com/api/mcp",
+  "auth": {
+    "scopes": [
+      "mcp"
+    ],
+    "discovery": {
+      "mode": "discover"
+    },
+    "registration": {
+      "mode": "dcr"
+    }
+  },
+  "writes": true
+}
