@@ -57,6 +57,7 @@ plugins=$(
           mark: (if $ext.mark then "\($release)/mark.\($ext.mark | split(".") | last)" else null end),
           format: ($ext.format // false),
           required: ($ext.required // false),
+          recommended: ($ext.recommended // false),
           withdrawn: ($ext.withdrawn // false),
           contents: {mcps: $mcps, skills: $skills},
           rows: [$rows[] | . + (if $logos[.id] then {mark: "\($release)/\($logos[.id])"} else {} end)],
