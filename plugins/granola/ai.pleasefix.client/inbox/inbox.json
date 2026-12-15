@@ -1,0 +1,15 @@
+{
+  "inbox_contract": 1,
+  "tools": {
+    "search_meetings": [
+      "from_date",
+      "to_date",
+      "captured_by_me_only",
+      "attended_only",
+      "limit",
+      "max_participants",
+      "cursor"
+    ],
+    "get_meetings": ["meeting_ids", "attachments", "max_participants"]
+  }
+}
