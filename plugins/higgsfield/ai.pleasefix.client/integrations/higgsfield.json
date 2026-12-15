@@ -5,7 +5,11 @@
   "group": "design",
   "url": "https://mcp.higgsfield.ai/mcp",
   "auth": {
-    "scopes": [],
+    "scopes": [
+      "openid",
+      "email",
+      "offline_access"
+    ],
     "discovery": {
       "mode": "discover"
     },
