@@ -1,14 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "granola",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Meeting notes and transcripts from your Granola account.",
   "extensions": {
     "ai.pleasefix.client": {
-      "engines": ">=26.10.0",
+      "engines": ">=26.12.12b1",
       "displayName": "Granola",
       "category": "meetings",
-      "mark": "mark.svg"
+      "mark": "mark.svg",
+      "recommended": true
     }
   }
 }
