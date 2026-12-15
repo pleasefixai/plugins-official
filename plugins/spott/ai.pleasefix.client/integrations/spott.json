@@ -1,0 +1,23 @@
+{
+  "id": "spott",
+  "name": "Spott",
+  "description": "Candidates, jobs, applications and clients from your Spott workspace.",
+  "group": "crm",
+  "precondition": "An admin of your Spott workspace must give your role the “AI assistant connection” permission, under Settings › Security.",
+  "url": "https://mcp.spott.io/mcp",
+  "auth": {
+    "scopes": [
+      "openid",
+      "profile",
+      "email",
+      "offline_access"
+    ],
+    "discovery": {
+      "mode": "discover"
+    },
+    "registration": {
+      "mode": "auto"
+    }
+  },
+  "writes": true
+}

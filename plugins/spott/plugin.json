@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "spott",
+  "version": "1.0.0",
+  "description": "Candidates, jobs, applications and clients from your Spott workspace.",
+  "homepage": "https://spott.io",
+  "extensions": {
+    "ai.pleasefix.client": {
+      "engines": ">=26.10.0",
+      "displayName": "Spott",
+      "category": "other",
+      "mark": "integrations/spott.png"
+    }
+  }
+}
