@@ -24,6 +24,10 @@ jobs:
       - name: Check the plugin folders
         run: .github/scripts/check-plugins.sh HEAD^1
 
+      # An Inbox reader is code that the app runs (`CONTRIBUTING.md`, "An Inbox reader"): its tests run against invented answers.
+      - name: Test the Inbox readers
+        run: node --test tests/*.test.mjs
+
       - name: Generate the index with fake download facts
         run: |
           shopt -s nullglob
