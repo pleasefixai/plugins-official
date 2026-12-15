@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mimikflow",
+  "version": "1.0.0",
+  "description": "Hot leads, buying signals, multichannel follow-ups, replies to approve and booked meetings in your MimikFlow account.",
+  "author": {
+    "name": "MimikFlow"
+  },
+  "homepage": "https://mimikflow.com",
+  "keywords": [
+    "mcp",
+    "sales",
+    "ai-sdr",
+    "leads",
+    "buying-signals",
+    "outbound",
+    "multichannel",
+    "prospecting",
+    "mimikflow"
+  ],
+  "extensions": {
+    "ai.pleasefix.client": {
+      "engines": ">=26.10.0",
+      "displayName": "MimikFlow",
+      "category": "crm",
+      "mark": "mark.png"
+    }
+  }
+}
