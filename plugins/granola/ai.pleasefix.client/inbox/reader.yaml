@@ -1,0 +1,90 @@
+# How the Pleasefix Inbox reads Granola through Granola's MCP server: data the app reads, nothing that runs.
+# The language: docs/inbox.md, "A reader file", in pleasefixai/platform. A change of Granola's tools is fixed here.
+# contract: the language's version. An app that does not know it reads with its own copy instead.
+contract: 1
+channel: granola
+kind: meeting
+# How often the app reads Granola while the Inbox is open, the least time between two reads, and how far back a meeting is a to-do.
+schedule:
+  every: 5m
+  gap: 2m
+  window: 14d
+calls:
+  # Every meeting of the window, page by page. A meeting with no summary yet carries summary_status.
+  search:
+    tool: search_meetings
+    args:
+      from_date: "{now-window}"
+      to_date: "{now}"
+      limit: 100
+      max_participants: 0
+    args_by_setting:
+      counts:
+        attended: {attended_only: true}
+        recorded: {captured_by_me_only: true}
+    format: tagged
+    within: meetings_data
+    each: meeting
+    key: id
+    count: attr meetings_data.count
+    page:
+      cursor_arg: cursor
+      next: attr pagination.next_cursor
+      last_when: [attr pagination.has_more = false, attr pagination.completion_status = exhausted]
+      more_when: [attr pagination.has_more = true, attr pagination.completion_status = more_available]
+      total: attr pagination.total_count
+      max: 10
+    fields:
+      id: {get: attr id, else: unknown_shape}
+      updated_at: {get: attr updated_at, else: unknown_shape}
+      ready: no attr summary_status
+  # The notes of the meetings the computer does not hold yet, or whose notes changed. Granola leaves out what passes its size, so 4 at a time; one left out is asked for alone.
+  notes:
+    tool: get_meetings
+    for: search
+    only: ready
+    only_changed: updated_at
+    batch: {arg: meeting_ids, size: 4, missing: meeting_missing}
+    args:
+      attachments: none
+      max_participants: 20
+    format: tagged
+    within: meetings_data
+    each: meeting
+    key: id
+    drop: [omitted_meetings]
+    me: tag connected_user_email
+    fields:
+      id: attr id
+      title: attr title | trim
+      summary: {get: tag summary | trim, else: no_summary_tag}
+      summary_status: attr summary.status
+      when: {get: attr meeting_at | date, else: no_time}
+      url: attr url | link granola.ai | or ""
+      people: tag known_participants | others
+      more: attr known_participants.omitted | int | or 0
+    keep_if:
+      no_summary: [summary, no summary_status]
+# How a meeting's fields become an Inbox item.
+item:
+  id: '"granola:{id}"'
+  title: title | or "Untitled meeting"
+  detail: summary | first_words | cut 160
+  who: people | short_list more | or "Meeting notes"
+  when: when
+  updated_at: updated_at
+  url: url
+  ref: id
+  body: summary | cut 12000
+block:
+  name: granola
+  fields:
+    meeting_id: id
+    people: people | or []
+    more: more
+body_format: markdown
+stays_done: true
+# Rules in the app's own code, picked by name: a call is done once a workspace holds its meeting page; Done is in Pleasefix alone.
+rules:
+  done_in_tool: logged_in_a_workspace
+  done: in_pleasefix

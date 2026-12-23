@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "granola",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Meeting notes and transcripts from your Granola account.",
   "extensions": {
     "ai.pleasefix.client": {

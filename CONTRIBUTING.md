@@ -12,6 +12,15 @@ Most changes to this catalog come from a sync that Pleasefix runs. You can also 
 
 The `check` workflow runs on each pull request and checks these rules.
 
+## An Inbox reader file
+
+A plugin can say how the Pleasefix Inbox reads its tool through the tool's MCP server, in `ai.pleasefix.client/inbox/reader.yaml`. It is data, and nothing in it runs: the calls the app makes, how it splits each answer into records, the fields of a record, and how a record becomes an item. The language is `docs/inbox.md`, "A reader file", in `pleasefixai/platform`.
+
+- When the vendor changes its tools (a tool's name, an argument, a tag, an attribute, a date's format, two fields merged into one), fix the file here and raise the plugin's version. Every app reads the new file within the hour, with no app release.
+- `contract` is the version of the language. An app that does not know a file's `contract`, or that cannot read the whole file, reads with the copy it ships instead. A file never runs half read.
+- Run `mise run catalog:check <this checkout>` in `pleasefixai/platform` before you open the pull request: it reads the file as the app does (rule `inbox-reader`). The `check` workflow of this repository does not read it.
+- An example in a pull request uses invented meetings and invented names only. This repository is public.
+
 ## Publishing
 
 Do not create tags by hand. When a pull request merges into `main`, the `publish` workflow does these steps:
