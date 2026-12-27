@@ -12,6 +12,19 @@ Most changes to this catalog come from a sync that Pleasefix runs. You can also 
 
 The `check` workflow runs on each pull request and checks these rules.
 
+## A row that runs a Python program
+
+A row that runs a program with `uvx` names the program at a fixed version, and also pins every package the program brings, each as one `--with=<name>==<version>` argument before the program's name. A fixed version alone does not fix those packages: `uvx` resolves them again at each start, so a new release of any of them changes what runs on people's computers. Google Workspace does this. The `check` workflow does not check it, so the review does.
+
+When you raise the program's version, resolve its packages again with the app's own settings (Python 3.12, uv's 7-day wait, pypdf exempt), and replace every pin:
+
+```
+echo 'workspace-mcp==2.3.0' > program.in
+uv pip compile program.in --universal --python-version 3.12 --exclude-newer "7 days" --exclude-newer-package pypdf=false --no-header --no-annotate
+```
+
+Write each line it prints as one `--with=` argument, in the order it prints them, without the program's own line. Keep a condition that names Windows (`; sys_platform == 'win32'`). Leave out a line whose condition is `sys_platform == 'emscripten'`, and drop a condition that only rules out PyPy or emscripten: the app runs neither. Then scan the lines with osv-scanner, and start the program once.
+
 ## Publishing
 
 Do not create tags by hand. When a pull request merges into `main`, the `publish` workflow does these steps:
